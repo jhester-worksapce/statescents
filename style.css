@@ -26,7 +26,13 @@
   --border-subtle: rgba(255, 255, 255, 0.05);
 }
 
-body {
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: "Space Grotesk", sans-serif;
@@ -108,7 +114,7 @@ nav {
 .hero {
   position: relative;
   width: 100%;
-  min-height: 90vh;
+  min-height: 100svh;
   display: flex;
   align-items: center;
   justify-content: flex-start;
