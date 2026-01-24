@@ -37,6 +37,8 @@ html, body {
   color: var(--foreground);
   font-family: "Space Grotesk", sans-serif;
   margin: 0;
+  width: 100%;
+  max-width: 100%;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
