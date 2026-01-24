@@ -4,6 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>STATE SCENTS | Luxury Extrait de Parfum</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700;900&display=swap"
+      rel="stylesheet"
+    />
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <link
@@ -11,6 +15,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
   </head>
   <body class="selection:bg-amber-200 selection:text-black">
     <!-- Header -->
@@ -146,11 +151,11 @@
           class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-center min-h-[80vh] transition-all duration-500"
         >
           <!-- Product Image Section -->
-          <div class="relative group perspective-1000">
+          <div class="relative group perspective-1000" data-aos="fade-right">
             <div
               class="relative aspect-square md:aspect-[4/5] overflow-hidden rounded-2xl bg-zinc-900 shadow-2xl flex items-center justify-center border border-white/5"
             >
-              <!-- Ambient Background Glow - ENHANCED VISIBILITY -->
+              <!-- Ambient Background Glow -->
               <div
                 class="absolute inset-0 z-0 opacity-70 blur-[100px] scale-125 pointer-events-none overflow-hidden"
               >
@@ -161,6 +166,16 @@
                   class="w-full h-full object-cover"
                 />
               </div>
+
+              <!-- Smoke Container -->
+              <div
+                class="absolute inset-0 pointer-events-none smoke-container z-5"
+              ></div>
+
+              <!-- Optional subtle dark overlay behind smoke -->
+              <div
+                class="absolute inset-0 bg-black/20 z-0 pointer-events-none"
+              ></div>
 
               <!-- Main Product Image -->
               <div
@@ -207,7 +222,7 @@
           </div>
 
           <!-- Product Info Section -->
-          <div class="flex flex-col gap-8">
+          <div class="flex flex-col gap-8" data-aos="fade-left">
             <div>
               <div class="flex items-center gap-2 mb-4">
                 <span class="h-px w-8 bg-amber-400"></span>
@@ -445,5 +460,9 @@
     </footer>
 
     <script src="script.js" defer></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+      AOS.init();
+    </script>
   </body>
 </html>

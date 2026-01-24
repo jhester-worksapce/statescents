@@ -1,8 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-
-
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
@@ -35,7 +33,6 @@ body {
   margin: 0;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
-  
 }
 
 /* Navigation */
@@ -131,20 +128,20 @@ nav {
   cursor: pointer;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  transition: 
+  transition:
     transform 0.35s ease,
     box-shadow 0.35s ease,
     background 0.35s ease;
   box-shadow:
-    0 8px 20px rgba(245,158,11,0.45),
-    inset 0 -2px 0 rgba(0,0,0,0.15);
+    0 8px 20px rgba(245, 158, 11, 0.45),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.15);
 }
 
 .btn-primary:active {
   transform: scale(0.96);
   box-shadow:
-    0 6px 15px rgba(245,158,11,0.4),
-    inset 0 3px 6px rgba(0,0,0,0.25);
+    0 6px 15px rgba(245, 158, 11, 0.4),
+    inset 0 3px 6px rgba(0, 0, 0, 0.25);
 }
 
 .btn-primary i {
@@ -154,10 +151,10 @@ nav {
 
 /* Hover effects */
 .btn-primary:hover {
-  background-color: #ffd369; 
+  background-color: #ffd369;
   color: black;
   transform: scale(1.05);
-  box-shadow: 0 10px 25px rgba(245,158,11,0.5); 
+  box-shadow: 0 10px 25px rgba(245, 158, 11, 0.5);
 }
 
 .btn-primary:hover i {
@@ -167,9 +164,8 @@ nav {
 /* Active click effect */
 .btn-primary:active {
   transform: scale(0.95);
-  box-shadow: 0 4px 12px rgba(245,158,11,0.3);
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
 }
-
 
 /* Banner / Hero Background - zoomed out */
 #bannerSlider {
@@ -180,7 +176,9 @@ nav {
   background-size: 80% auto; /* zoom out 80% */
   background-position: center center;
   background-repeat: no-repeat;
-  transition: background-image 0.8s ease-in-out, transform 1s ease;
+  transition:
+    background-image 0.8s ease-in-out,
+    transform 1s ease;
   z-index: 0;
   filter: brightness(0.75); /* optional for darker effect */
   transform: scale(1);
@@ -206,7 +204,7 @@ nav {
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  margin-left:1rem;
+  margin-left: 1rem;
 }
 
 /* Hero Title & Description */
@@ -242,8 +240,8 @@ nav {
 .hero-dot {
   width: 0.75rem;
   height: 0.75rem;
-  background: transparent; 
-  border: 2px solid rgba(255, 215, 128, 0.3); 
+  background: transparent;
+  border: 2px solid rgba(255, 215, 128, 0.3);
   border-radius: 50%;
   cursor: pointer;
   transition:
@@ -253,19 +251,18 @@ nav {
     border 0.3s ease;
 }
 
-
 .hero-dot.active {
   width: 1rem;
   height: 1rem;
-  background: #ffd369; 
-  border: 2px solid #ffd369; 
+  background: #ffd369;
+  border: 2px solid #ffd369;
   box-shadow:
     0 0 8px rgba(255, 211, 105, 0.9),
-    0 0 15px rgba(245,158,11,0.45);
+    0 0 15px rgba(245, 158, 11, 0.45);
   transform: scale(1.15);
 }
 .label {
- color: #BCBDBB;
+  color: #bcbdbb;
 }
 
 #thumbRow {
@@ -273,11 +270,11 @@ nav {
   gap: 0.5rem;
   overflow-x: auto;
   padding-top: 1rem;
-  -ms-overflow-style: none;  
-  scrollbar-width: none;     
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 #thumbRow::-webkit-scrollbar {
-  display: none; 
+  display: none;
 }
 
 .thumb-btn {
@@ -286,7 +283,7 @@ nav {
   height: 3rem;
   border-radius: 0.75rem;
   overflow: hidden;
-  border: 2px solid rgba(245,158,11,0.45);
+  border: 2px solid rgba(245, 158, 11, 0.45);
   cursor: pointer;
   transition: all 0.35s ease;
   object-fit: cover;
@@ -299,8 +296,8 @@ nav {
   transform: scale(1.12) translateY(-3px);
   border-color: #f59e0b;
   box-shadow:
-    0 8px 20px rgba(245,158,11,0.5),
-    inset 0 0 0 1px rgba(255,215,128,0.4);
+    0 8px 20px rgba(245, 158, 11, 0.5),
+    inset 0 0 0 1px rgba(255, 215, 128, 0.4);
 }
 
 .thumb-btn.active {
@@ -308,8 +305,8 @@ nav {
   transform: scale(1.12) translateY(-3px);
   border-color: #ffd369;
   box-shadow:
-    0 5px 15px rgba(245,158,11,0.6),
-    0 0 0 1px rgba(245,158,11,0.4);
+    0 5px 15px rgba(245, 158, 11, 0.6),
+    0 0 0 1px rgba(245, 158, 11, 0.4);
 }
 
 /* Responsive Adjustments */
@@ -335,7 +332,7 @@ nav {
 /* LAPTOPS / SMALL DESKTOPS (1100px and below) */
 @media (max-width: 1100px) {
   #bannerDots {
-    bottom:.5rem;
+    bottom: 0.5rem;
   }
 }
 
@@ -372,6 +369,47 @@ nav {
   animation: fadeRight 0.8s ease forwards;
 }
 
+/* Smoke Effects */
+.smoke {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 250%;
+  height: 250%;
+  border-radius: 50%;
+  filter: blur(60px);
+  transform: translate(-50%, -50%) scale(1);
+  animation: smoke-rise 10s infinite linear;
+}
+
+/* Multiple layers with delay and opacity variation */
+.delay-0 {
+  animation-delay: 0s;
+  opacity: 0.5;
+}
+.delay-2000 {
+  animation-delay: 2s;
+  opacity: 0.45;
+}
+.delay-4000 {
+  animation-delay: 4s;
+  opacity: 0.4;
+}
+
+@keyframes smoke-rise {
+  0% {
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translate(-50%, -120%) scale(1.4) rotate(15deg);
+    opacity: 0.35;
+  }
+  100% {
+    transform: translate(-50%, -200%) scale(1.8) rotate(-10deg);
+    opacity: 0;
+  }
+}
 
 .perspective-1000 {
   perspective: 1000px;
@@ -552,13 +590,17 @@ nav {
 
 /* Optional: smooth scrollbar transition */
 ::-webkit-scrollbar-thumb {
-  transition: background 0.3s ease, box-shadow 0.3s ease;
+  transition:
+    background 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 #snake-scrollbar #snake {
   background: linear-gradient(180deg, #f59e0b, #ffd369);
   border-radius: 8px;
   width: 100%;
-  transition: top 0.2s ease, transform 0.3s ease;
+  transition:
+    top 0.2s ease,
+    transform 0.3s ease;
   box-shadow: 0 0 8px rgba(255, 211, 105, 0.6);
 }

@@ -14,6 +14,51 @@ mobileMenu.querySelectorAll("a").forEach((link) => {
   });
 });
 
+// Smoking Effects
+const smokeContainer = document.querySelector(".smoke-container");
+
+function updateProductImage(product) {
+  const mainImage = document.getElementById("main-image");
+
+  mainImage.src = product.image;
+
+  // Clear previous smoke
+  smokeContainer.innerHTML = "";
+
+  // Smoke color (bright white for visibility)
+  const smokeColor = product.mainAccords?.[0]?.color || "#060606";
+
+  // Create 3 smoke layers
+  for (let i = 0; i < 3; i++) {
+    const smoke = document.createElement("div");
+    smoke.className = `smoke delay-${i * 2000}`;
+    smoke.style.background = `radial-gradient(circle, ${hexToRgba(smokeColor, 0.35)} 0%, rgba(0,0,0,0) 70%)`;
+    smokeContainer.appendChild(smoke);
+  }
+}
+
+// Utility: hex to rgba
+function hexToRgba(hex, alpha = 1) {
+  let r = 0, g = 0, b = 0;
+  if (hex.startsWith("#")) {
+    if (hex.length === 4) {
+      r = parseInt(hex[1] + hex[1], 16);
+      g = parseInt(hex[2] + hex[2], 16);
+      b = parseInt(hex[3] + hex[3], 16);
+    } else if (hex.length === 7) {
+      r = parseInt(hex[1]+hex[2],16);
+      g = parseInt(hex[3]+hex[4],16);
+      b = parseInt(hex[5]+hex[6],16);
+    }
+  }
+  return `rgba(${r},${g},${b},${alpha})`;
+}
+
+// updateProductImage({
+//   image: ',/img/Morocco_-_StateScent.png',
+//   mainAccords: [{ color: "#fdfdfd" }]
+// });
+
 // Hero & Banners
 const heroBanners = [
   {
@@ -87,11 +132,15 @@ let heroTimer = null;
 // Update Hero Content
 function updateHero(index) {
   const banner = heroBanners[index];
-  [heroTitleEl, heroDescEl, heroBtnEl].forEach(el => el?.classList.remove("fade-right"));
-  [heroTitleEl, heroDescEl, heroBtnEl].forEach(el => void el?.offsetWidth);
+  [heroTitleEl, heroDescEl, heroBtnEl].forEach((el) =>
+    el?.classList.remove("fade-right"),
+  );
+  [heroTitleEl, heroDescEl, heroBtnEl].forEach((el) => void el?.offsetWidth);
   heroTitleEl.textContent = banner.title;
   heroDescEl.textContent = banner.description;
-  [heroTitleEl, heroDescEl, heroBtnEl].forEach(el => el?.classList.add("fade-right"));
+  [heroTitleEl, heroDescEl, heroBtnEl].forEach((el) =>
+    el?.classList.add("fade-right"),
+  );
   heroContainer.style.backgroundImage = `url(${banner.image})`;
 
   heroBanners.forEach((_, i) => {
@@ -110,7 +159,6 @@ function setupHero() {
   thumbRow.innerHTML = "";
 
   heroBanners.forEach((banner, i) => {
-
     const dot = document.createElement("div");
     dot.className = "hero-dot";
     dot.id = `hero-dot-${i}`;
@@ -158,8 +206,7 @@ const products = [
   {
     id: "morocco-swyi",
     name: "MOROCCO SWYI",
-    image:
-      "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/IMG_1622-resized-1768917780171.webp",
+    image: "./img/Morocco_-_StateScent.png",
     description:
       "An opulent and mysterious fragrance inspired by the vibrant soul of Morocco. This extrait de parfum features a captivating blend of warm spices and deep resins, evoking the atmosphere of ancient souks at sunset.",
     mainAccords: [
@@ -182,8 +229,7 @@ const products = [
   {
     id: "new-york-good-girl",
     name: "NEW YORK GOOD GIRL",
-    image:
-      "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/IMG_1615-resized-1768917780175.webp",
+    image: "./img/NewYork.png",
     description:
       "A sophisticated and daring tribute to the energy of New York City. This fragrance balances luminous floral notes with dark, addictive components like cacao and coffee, capturing the essence of the modern woman.",
     mainAccords: [
@@ -225,8 +271,7 @@ const products = [
   {
     id: "canada-sauv",
     name: "CANADA SAUV",
-    image:
-      "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/IMG_1608-resized-1768917780172.webp",
+    image: "./img/Canada.png",
     description:
       "A crisp and invigorating scent inspired by the vast wilderness of Canada. Bold citrus notes meet aromatic lavender and rugged woody undertones for a fragrance that is both fresh and deeply grounding.",
     mainAccords: [
@@ -257,8 +302,7 @@ const products = [
   {
     id: "new-zealand-libre",
     name: "NEW ZEALAND LIBRE",
-    image:
-      "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/IMG_1620-resized-1768917780178.webp",
+    image: "./img/Newzealand-libre.png",
     description:
       "Embrace freedom with this luminous and airy fragrance. Inspired by the pristine landscapes of New Zealand, it combines grandiflorum jasmine with Moroccan orange blossom for a truly liberating experience.",
     mainAccords: [
@@ -302,8 +346,7 @@ const products = [
   {
     id: "niger-good-girl",
     name: "NIGER GOOD GIRL",
-    image:
-      "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/IMG_1599-resized-1768917780173.webp",
+    image: "./img/NigerGoodgirl.png",
     description:
       "A mysterious and seductive fragrance that captures the essence of the night. Featuring deep cacao and roasted coffee notes, it is a fragrance for those who command attention.",
     mainAccords: [
@@ -322,8 +365,7 @@ const products = [
   {
     id: "netherlands-swyi",
     name: "NETHERLANDS SWYI",
-    image:
-      "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/IMG_1623-resized-1768917780178.webp",
+    image: "./img/Netherland.png",
     description:
       "A cozy and enchanting fragrance inspired by the canals and culture of the Netherlands. Warm vanilla and spicy cinnamon create a comforting yet sophisticated trail.",
     mainAccords: [
@@ -648,7 +690,3 @@ window.addEventListener("load", () => {
   setupHero();
   lucide.createIcons();
 });
-
-
-
-
