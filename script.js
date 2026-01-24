@@ -1,0 +1,654 @@
+// Navigation
+const menuButton = document.getElementById("mobile-menu-button");
+const mobileMenu = document.getElementById("mobile-menu");
+
+menuButton.addEventListener("click", () => {
+  mobileMenu.classList.toggle("show");
+  menuButton.classList.toggle("open");
+});
+// Close mobile menu on link click
+mobileMenu.querySelectorAll("a").forEach((link) => {
+  link.addEventListener("click", () => {
+    mobileMenu.classList.remove("show");
+    menuButton.classList.remove("open");
+  });
+});
+
+// Hero & Banners
+const heroBanners = [
+  {
+    image:
+      "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/2075011f-b719-4072-a446-5fac917ff515/banner-8-1769235641394.jpg",
+    title: "Elegance in Every Drop",
+    description:
+      "Experience the pinnacle of luxury with our signature Extrait de Parfum collection. Crafted for those who demand excellence.",
+  },
+  {
+    image:
+      "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/2075011f-b719-4072-a446-5fac917ff515/banner-7-1769235641371.jpg",
+    title: "Capture the Moment",
+    description:
+      "Fragrances that linger long after the night ends. Discover your signature scent in our curated world-inspired gallery.",
+  },
+  {
+    image:
+      "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/2075011f-b719-4072-a446-5fac917ff515/banner-6-1769235641348.jpg",
+    title: "Radiate Confidence",
+    description:
+      "Bold, daring, and undeniably sophisticated. Our scents are designed to empower and inspire wherever you go.",
+  },
+  {
+    image:
+      "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/2075011f-b719-4072-a446-5fac917ff515/banner-5-1769235641348.jpg",
+    title: "Timeless Allure",
+    description:
+      "A blend of traditional craftsmanship and modern vision. Scents that bridge heritage and contemporary luxury.",
+  },
+  {
+    image:
+      "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/2075011f-b719-4072-a446-5fac917ff515/banner-4-1769235641352.jpg",
+    title: "Sensory Journey",
+    description:
+      "Embark on a olfactory voyage across the globe. Each bottle tells a story of a distant land and culture.",
+  },
+  {
+    image:
+      "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/2075011f-b719-4072-a446-5fac917ff515/banner3-1769235641356.jpg",
+    title: "The Collection",
+    description:
+      "Five masterpiece fragrances, one standard of luxury. Find the one that speaks to your soul.",
+  },
+  {
+    image:
+      "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/2075011f-b719-4072-a446-5fac917ff515/banner2-1769235641355.jpg",
+    title: "Worldly Scents",
+    description:
+      "From the deserts of Morocco to the streets of New York, our collection brings the world to your skin.",
+  },
+  {
+    image:
+      "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/2075011f-b719-4072-a446-5fac917ff515/banner-1-1769235641440.jpg",
+    title: "Pure Perfection",
+    description:
+      "The essence of luxury bottled. High-concentration Extrait de Parfum for lasting impact and depth.",
+  },
+];
+
+const heroContainer = document.getElementById("bannerSlider");
+const heroTitleEl = document.getElementById("heroTitle");
+const heroDescEl = document.getElementById("heroDesc");
+const heroBtnEl = document.querySelector(".btn-primary");
+const heroDotsContainer = document.getElementById("bannerDots");
+const thumbRow = document.getElementById("thumbRow");
+
+let currentHeroIndex = 0;
+let heroTimer = null;
+
+// Update Hero Content
+function updateHero(index) {
+  const banner = heroBanners[index];
+  [heroTitleEl, heroDescEl, heroBtnEl].forEach(el => el?.classList.remove("fade-right"));
+  [heroTitleEl, heroDescEl, heroBtnEl].forEach(el => void el?.offsetWidth);
+  heroTitleEl.textContent = banner.title;
+  heroDescEl.textContent = banner.description;
+  [heroTitleEl, heroDescEl, heroBtnEl].forEach(el => el?.classList.add("fade-right"));
+  heroContainer.style.backgroundImage = `url(${banner.image})`;
+
+  heroBanners.forEach((_, i) => {
+    const dot = document.getElementById(`hero-dot-${i}`);
+    const thumb = thumbRow.children[i];
+    if (dot) dot.classList.toggle("active", i === index);
+    if (thumb) thumb.classList.toggle("active", i === index);
+  });
+}
+
+// Initialize Hero
+function setupHero() {
+  heroContainer.style.backgroundSize = "cover";
+  heroContainer.style.backgroundPosition = "center";
+  heroDotsContainer.innerHTML = "";
+  thumbRow.innerHTML = "";
+
+  heroBanners.forEach((banner, i) => {
+
+    const dot = document.createElement("div");
+    dot.className = "hero-dot";
+    dot.id = `hero-dot-${i}`;
+    dot.addEventListener("click", () => {
+      currentHeroIndex = i;
+      updateHero(currentHeroIndex);
+    });
+    heroDotsContainer.appendChild(dot);
+
+    const thumb = document.createElement("img");
+    thumb.className = "thumb-btn";
+    thumb.src = banner.image;
+    thumb.alt = banner.title;
+    thumb.addEventListener("click", () => {
+      currentHeroIndex = i;
+      updateHero(currentHeroIndex);
+    });
+    thumbRow.appendChild(thumb);
+  });
+
+  updateHero(currentHeroIndex);
+  startHeroAutoPlay();
+}
+
+function startHeroAutoPlay() {
+  stopHeroAutoPlay();
+  heroTimer = setInterval(() => {
+    currentHeroIndex = (currentHeroIndex + 1) % heroBanners.length;
+    updateHero(currentHeroIndex);
+  }, 5000);
+}
+
+function stopHeroAutoPlay() {
+  if (heroTimer) clearInterval(heroTimer);
+}
+
+heroContainer.addEventListener("mouseenter", stopHeroAutoPlay);
+heroContainer.addEventListener("mouseleave", startHeroAutoPlay);
+
+window.addEventListener("load", () => {
+  setupHero();
+});
+
+const products = [
+  {
+    id: "morocco-swyi",
+    name: "MOROCCO SWYI",
+    image:
+      "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/IMG_1622-resized-1768917780171.webp",
+    description:
+      "An opulent and mysterious fragrance inspired by the vibrant soul of Morocco. This extrait de parfum features a captivating blend of warm spices and deep resins, evoking the atmosphere of ancient souks at sunset.",
+    mainAccords: [
+      { name: "vanilla", percentage: 95, color: "#fefcbf" },
+      { name: "sweet", percentage: 90, color: "#f56565" },
+      { name: "amber", percentage: 75, color: "#d69e2e" },
+      { name: "cinnamon", percentage: 70, color: "#ed8936" },
+      { name: "warm spicy", percentage: 65, color: "#dd6b20" },
+      { name: "powdery", percentage: 55, color: "#b2f5ea" },
+      { name: "aromatic", percentage: 50, color: "#4fd1c5" },
+      { name: "soft spicy", percentage: 45, color: "#fbd38d" },
+      { name: "caramel", percentage: 40, color: "#f6ad55" },
+    ],
+    notes: {
+      top: ["Pink Pepper", "Juniper", "Violet"],
+      middle: ["Toffee", "Cinnamon", "Lavender", "Sage"],
+      base: ["Vanilla", "Tonka Bean", "Amber", "Suede"],
+    },
+  },
+  {
+    id: "new-york-good-girl",
+    name: "NEW YORK GOOD GIRL",
+    image:
+      "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/IMG_1615-resized-1768917780175.webp",
+    description:
+      "A sophisticated and daring tribute to the energy of New York City. This fragrance balances luminous floral notes with dark, addictive components like cacao and coffee, capturing the essence of the modern woman.",
+    mainAccords: [
+      { name: "sweet", percentage: 92, color: "#f56565" },
+      { name: "white floral", percentage: 88, color: "#ffffff" },
+      { name: "warm spicy", percentage: 82, color: "#c05621" },
+      { name: "vanilla", percentage: 78, color: "#fefcbf" },
+      { name: "cacao", percentage: 70, color: "#975a5e" },
+      { name: "amber", percentage: 65, color: "#d69e2e" },
+      { name: "tuberose", percentage: 60, color: "#e6fffa" },
+      { name: "woody", percentage: 55, color: "#8b7355" },
+      { name: "almond", percentage: 50, color: "#fffff0" },
+      { name: "powdery", percentage: 45, color: "#fdf2f2" },
+    ],
+    notes: {
+      top: ["Almond", "Coffee", "Bergamot", "Lemon"],
+      middle: [
+        "Tuberose",
+        "Jasmine Sambac",
+        "Orange Blossom",
+        "Orris",
+        "Bulgarian Rose",
+      ],
+      base: [
+        "Tonka Bean",
+        "Cacao",
+        "Vanilla",
+        "Praline",
+        "Sandalwood",
+        "Musk",
+        "Amber",
+        "Cashmere Wood",
+        "Cinnamon",
+        "Patchouli",
+        "Cedar",
+      ],
+    },
+  },
+  {
+    id: "canada-sauv",
+    name: "CANADA SAUV",
+    image:
+      "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/IMG_1608-resized-1768917780172.webp",
+    description:
+      "A crisp and invigorating scent inspired by the vast wilderness of Canada. Bold citrus notes meet aromatic lavender and rugged woody undertones for a fragrance that is both fresh and deeply grounding.",
+    mainAccords: [
+      { name: "fresh spicy", percentage: 95, color: "#84cc16" },
+      { name: "amber", percentage: 80, color: "#b45309" },
+      { name: "citrus", percentage: 75, color: "#facc15" },
+      { name: "aromatic", percentage: 70, color: "#5eead4" },
+      { name: "musky", percentage: 65, color: "#f3e8ff" },
+      { name: "woody", percentage: 60, color: "#a1824a" },
+      { name: "herbal", percentage: 55, color: "#bbf7d0" },
+      { name: "lavender", percentage: 50, color: "#f5f3ff" },
+      { name: "warm spicy", percentage: 45, color: "#f9a8d4" },
+    ],
+    notes: {
+      top: ["Bergamot", "Reggio", "Pepper"],
+      middle: [
+        "Lavender",
+        "Sichuan Pepper",
+        "Pink Pepper",
+        "Elemi",
+        "Vetiver",
+        "Patchouli",
+        "Geranium",
+      ],
+      base: ["Ambroxan", "Cedar", "Labdanum"],
+    },
+  },
+  {
+    id: "new-zealand-libre",
+    name: "NEW ZEALAND LIBRE",
+    image:
+      "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/IMG_1620-resized-1768917780178.webp",
+    description:
+      "Embrace freedom with this luminous and airy fragrance. Inspired by the pristine landscapes of New Zealand, it combines grandiflorum jasmine with Moroccan orange blossom for a truly liberating experience.",
+    mainAccords: [
+      { name: "white floral", percentage: 96, color: "#eff6ff" },
+      { name: "citrus", percentage: 85, color: "#fef08a" },
+      { name: "lavender", percentage: 80, color: "#f3e8ff" },
+      { name: "vanilla", percentage: 75, color: "#fef9c3" },
+      { name: "aromatic", percentage: 70, color: "#99f6e4" },
+      { name: "sweet", percentage: 65, color: "#fca5a5" },
+      { name: "powdery", percentage: 60, color: "#ffedd5" },
+      { name: "animalic", percentage: 55, color: "#b39c7d" },
+      { name: "woody", percentage: 50, color: "#a8a29e" },
+      { name: "fruity", percentage: 45, color: "#fda4af" },
+    ],
+    notes: {
+      top: ["Lavender", "Mandarin Orange", "Black Currant", "Petitgrain"],
+      middle: ["Lavender", "Orange Blossom", "Jasmine"],
+      base: ["Madagascar Vanilla", "Musk", "Cedar", "Ambergris"],
+    },
+  },
+  {
+    id: "lebanon",
+    name: "LEBANON",
+    image:
+      "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/Untitled76_20260103161827-1768917777297.png",
+    description:
+      "A timeless fragrance capturing the rich heritage and cedar-scented air of Lebanon. A harmonious blend of tradition and modernity, perfect for those who appreciate elegance and depth.",
+    mainAccords: [
+      { name: "woody", percentage: 95, color: "#a1824a" },
+      { name: "aromatic", percentage: 85, color: "#5eead4" },
+      { name: "fresh spicy", percentage: 80, color: "#84cc16" },
+      { name: "amber", percentage: 75, color: "#b45309" },
+      { name: "citrus", percentage: 70, color: "#facc15" },
+    ],
+    notes: {
+      top: ["Bergamot", "Cardamom", "Pink Pepper"],
+      middle: ["Cedarwood", "Patchouli", "Rose"],
+      base: ["Sandalwood", "Amber", "Musk"],
+    },
+  },
+  {
+    id: "niger-good-girl",
+    name: "NIGER GOOD GIRL",
+    image:
+      "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/IMG_1599-resized-1768917780173.webp",
+    description:
+      "A mysterious and seductive fragrance that captures the essence of the night. Featuring deep cacao and roasted coffee notes, it is a fragrance for those who command attention.",
+    mainAccords: [
+      { name: "sweet", percentage: 94, color: "#f56565" },
+      { name: "white floral", percentage: 86, color: "#ffffff" },
+      { name: "warm spicy", percentage: 80, color: "#c05621" },
+      { name: "vanilla", percentage: 76, color: "#fefcbf" },
+      { name: "cacao", percentage: 72, color: "#975a5e" },
+    ],
+    notes: {
+      top: ["Almond", "Coffee"],
+      middle: ["Jasmine Sambac", "Tuberose"],
+      base: ["Tonka Bean", "Cacao"],
+    },
+  },
+  {
+    id: "netherlands-swyi",
+    name: "NETHERLANDS SWYI",
+    image:
+      "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/IMG_1623-resized-1768917780178.webp",
+    description:
+      "A cozy and enchanting fragrance inspired by the canals and culture of the Netherlands. Warm vanilla and spicy cinnamon create a comforting yet sophisticated trail.",
+    mainAccords: [
+      { name: "vanilla", percentage: 95, color: "#fefcbf" },
+      { name: "sweet", percentage: 90, color: "#f56565" },
+      { name: "amber", percentage: 75, color: "#d69e2e" },
+      { name: "cinnamon", percentage: 70, color: "#ed8936" },
+      { name: "warm spicy", percentage: 65, color: "#dd6b20" },
+    ],
+    notes: {
+      top: ["Pink Pepper", "Juniper"],
+      middle: ["Toffee", "Cinnamon"],
+      base: ["Vanilla", "Tonka Bean"],
+    },
+  },
+];
+
+const reviews = [
+  {
+    image:
+      "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/dd7c8074-2e48-45dd-aa10-965a12380706/619316757_775573071536161_4596965702548277015_n-1769182567199.jpg",
+    user: "a**s",
+    stars: 5,
+    product: "Netherlands, 50ml",
+    description:
+      "Mabango at matagal mawala ang bango all goods den pate pic ni maam na freee napaka sexy",
+  },
+  {
+    image:
+      "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/dd7c8074-2e48-45dd-aa10-965a12380706/616553213_2068845897288090_5760807465398354203_n-1769182567203.jpg",
+    user: "S**s",
+    stars: 5,
+    product: "Netherlands, 50ml",
+    description: "Hindi masakit sa ilong at long lasting ang bango 💯",
+  },
+  {
+    image:
+      "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/dd7c8074-2e48-45dd-aa10-965a12380706/614258599_1679220733491582_8891248846317656319_n-1769182567290.jpg",
+    user: "C**n",
+    stars: 5,
+    product: "Netherlands, 50ml",
+    description:
+      "Netherlands. Sobrang bango nya, Meron pah rin Yung Amoy nya kahit nababasa Ng tubig,, kukuha ulit Ako,,",
+  },
+  {
+    image:
+      "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/dd7c8074-2e48-45dd-aa10-965a12380706/614270892_784531531336981_4437907557032376258_n-1769182567267.jpg",
+    user: "G**G",
+    stars: 5,
+    product: "Default (Mali)",
+    description:
+      "This is a nice perfume! I got really good compliments from the gym and in the office with this! 10/10 on the smell! The packaging (specially the bottle) is unique and beautiful, definitely feels premium without breaking the bank...",
+  },
+  {
+    image:
+      "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/dd7c8074-2e48-45dd-aa10-965a12380706/615067809_780499237654204_8293130251869555635_n-1769182567211.jpg",
+    user: "R**l R**o A**o",
+    stars: 5,
+    product: "Default (Mali)",
+    description:
+      "Idol islandgirlyesha.... I love you na 😍 ang bango ng perfume mo na recieved ko agad ang bilis ng delivery well pack... Oorder ulit aq sau.... Add ko sa perfume collection ko 😊",
+  },
+  {
+    image:
+      "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/dd7c8074-2e48-45dd-aa10-965a12380706/614690401_1215023950068421_4679190912194049790_n-1769182567207.jpg",
+    user: "t**7",
+    stars: 5,
+    product: "Philippines, 50ml",
+    description:
+      "Grabi talaga solid ang bango niya, good product quality 👍👍👍 maraming Salamat po ❤️❤️",
+  },
+];
+
+let currentIndex = 0;
+let isDragging = false;
+let startX = 0;
+let currentX = 0;
+let scrollLeft = 0;
+
+function updateProduct(index) {
+  const product = products[index];
+  const display = document.getElementById("product-display");
+
+  // Fade effect
+  display.style.opacity = "0";
+  display.style.transform = "translateY(10px) scale(0.98)";
+
+  setTimeout(() => {
+    document.getElementById("bg-image").src = product.image;
+    document.getElementById("main-image").src = product.image;
+    document.getElementById("main-image").alt = product.name;
+    document.getElementById("product-name").textContent = product.name;
+    document.getElementById("product-desc").textContent = product.description;
+
+    // Update Accords
+    const accordsContainer = document.getElementById("accords-container");
+    accordsContainer.innerHTML = "";
+    product.mainAccords.forEach((accord, i) => {
+      const div = document.createElement("div");
+      div.className = "relative group";
+      div.innerHTML = `
+                <div class="flex justify-between items-end mb-1 px-1">
+                    <span class="text-xs font-medium uppercase tracking-widest text-zinc-300 group-hover:text-white transition-colors">
+                        ${accord.name}
+                    </span>
+                </div>
+                <div class="h-8 w-full bg-zinc-900 rounded-lg overflow-hidden border border-white/5">
+                    <div class="accord-bar h-full rounded-r-lg relative flex items-center px-4" 
+                         style="width: 0%; background-color: ${accord.color}; box-shadow: 0 0 20px ${accord.color}20">
+                        <span class="text-[10px] font-black uppercase tracking-tighter ${accord.color === "#ffffff" ? "text-black" : "text-black/60"}">
+                            ${accord.percentage}%
+                        </span>
+                    </div>
+                </div>
+            `;
+      accordsContainer.appendChild(div);
+      setTimeout(
+        () => {
+          div.querySelector(".accord-bar").style.width =
+            `${accord.percentage}%`;
+        },
+        100 + i * 50,
+      );
+    });
+
+    // Update Notes
+    ["top", "middle", "base"].forEach((type) => {
+      const container = document.getElementById(`${type}-notes`);
+      container.innerHTML = "";
+      product.notes[type].forEach((note) => {
+        const span = document.createElement("span");
+        span.className = "note-tag";
+        span.textContent = note;
+        container.appendChild(span);
+      });
+    });
+
+    // Fade back in
+    display.style.opacity = "1";
+    display.style.transform = "translateY(0) scale(1)";
+  }, 300);
+}
+
+let currentReviewIndex = 0;
+let autoPlayTimer = null;
+
+function setupReviews() {
+  const track = document.getElementById("carousel-track");
+  const dotsContainer = document.getElementById("indicator-dots");
+  const carousel = document.getElementById("review-carousel");
+
+  track.innerHTML = "";
+  dotsContainer.innerHTML = "";
+
+  // Dots
+  reviews.forEach((_, i) => {
+    const dot = document.createElement("div");
+    dot.className =
+      "h-1 w-2 bg-zinc-800 rounded-full transition-all duration-300";
+    dot.id = `dot-${i}`;
+    dotsContainer.appendChild(dot);
+  });
+
+  // Cards
+  reviews.forEach((review) => {
+    const card = document.createElement("div");
+    card.className =
+      "relative w-[85vw] max-w-[450px] aspect-[1275/841] shrink-0 group flex items-center justify-center";
+
+    let starsHtml = "";
+    for (let i = 0; i < review.stars; i++) {
+      starsHtml += `<i data-lucide="star" class="w-3 h-3 md:w-4 md:h-4 fill-amber-500 text-amber-500"></i>`;
+    }
+
+    card.innerHTML = `
+            <div class="absolute inset-0 z-30 pointer-events-none">
+                <img src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/project-uploads/dd7c8074-2e48-45dd-aa10-965a12380706/Borders_For_Paper__Borders_And_Frames__Box_Design__-_Golden_Frame_Design_Png__Transparent_Png_1275x841__-_PngFind-removebg-preview-1769182529898.png"
+                     class="w-full h-full object-contain scale-110">
+            </div>
+
+            <div class="relative w-[72%] h-[68%] overflow-hidden rounded-[4px] z-10 flex flex-col shadow-2xl">
+                <div class="absolute inset-0 transition-all duration-700 opacity-0 group-hover:opacity-100">
+                    <img src="${review.image}" class="w-full h-full object-contain">
+                </div>
+
+                <div class="relative z-20 flex flex-col h-full p-4 md:p-6 justify-center items-center text-center transition-all duration-500 group-hover:opacity-0 group-hover:blur-sm">
+                    <div class="flex gap-1 mb-2">${starsHtml}</div>
+                    <h4 class="text-white font-bold text-sm md:text-lg mb-1">${review.user}</h4>
+                    <p class="text-amber-400 text-[10px] md:text-xs uppercase tracking-[0.2em] mb-3">${review.product}</p>
+                    <p class="text-zinc-400 text-[10px] md:text-sm italic px-4 line-clamp-3">
+                        "${review.description}"
+                    </p>
+                </div>
+            </div>
+        `;
+
+    track.appendChild(card);
+  });
+
+  setupSwipe(carousel, track);
+  updateDots();
+  startAutoPlay();
+}
+
+let currentTranslate = 0;
+let prevTranslate = 0;
+
+function setupSwipe(carousel, track) {
+  carousel.style.touchAction = "pan-y";
+
+  carousel.addEventListener("pointerdown", (e) => {
+    isDragging = true;
+    startX = e.clientX;
+    prevTranslate = currentTranslate;
+    track.style.transition = "none";
+    stopAutoPlay();
+    carousel.setPointerCapture(e.pointerId);
+    carousel.classList.add("cursor-grabbing");
+  });
+
+  carousel.addEventListener("pointermove", (e) => {
+    if (!isDragging) return;
+    const diff = e.clientX - startX;
+    currentTranslate = prevTranslate + diff;
+    track.style.transform = `translateX(${currentTranslate}px)`;
+  });
+
+  carousel.addEventListener("pointerup", endSwipe);
+  carousel.addEventListener("pointerleave", endSwipe);
+
+  function endSwipe() {
+    if (!isDragging) return;
+    isDragging = false;
+    carousel.classList.remove("cursor-grabbing");
+
+    const moved = currentTranslate - prevTranslate;
+    if (moved < -80 && currentReviewIndex < reviews.length - 1)
+      currentReviewIndex++;
+    if (moved > 80 && currentReviewIndex > 0) currentReviewIndex--;
+
+    snapToReview(track);
+    startAutoPlay();
+  }
+}
+
+function getCardWidth() {
+  const card = document.querySelector("#carousel-track > div");
+  return card ? card.offsetWidth + 32 : 0;
+}
+
+function snapToReview(track) {
+  const cardWidth = getCardWidth();
+  currentTranslate = -currentReviewIndex * cardWidth;
+  track.style.transition = "transform 0.4s ease";
+  track.style.transform = `translateX(${currentTranslate}px)`;
+  updateDots();
+}
+
+function updateDots() {
+  reviews.forEach((_, i) => {
+    const dot = document.getElementById(`dot-${i}`);
+    if (!dot) return;
+    if (i === currentReviewIndex) {
+      dot.style.width = "2rem";
+      dot.style.backgroundColor = "#fbbf24";
+    } else {
+      dot.style.width = "0.5rem";
+      dot.style.backgroundColor = "#27272a";
+    }
+  });
+}
+
+function startAutoPlay() {
+  stopAutoPlay();
+  autoPlayTimer = setInterval(() => {
+    currentReviewIndex = (currentReviewIndex + 1) % reviews.length;
+    snapToReview(document.getElementById("carousel-track"));
+  }, 4000);
+}
+
+function stopAutoPlay() {
+  if (autoPlayTimer) clearInterval(autoPlayTimer);
+}
+
+// Helper function to get current transform value
+function getCurrentTransform(element) {
+  const style = window.getComputedStyle(element);
+  const matrix = new DOMMatrix(style.transform);
+  return matrix.m41; // This is the translateX value
+}
+
+function updateDots() {
+  reviews.forEach((_, i) => {
+    const dot = document.getElementById(`dot-${i}`);
+    if (dot) {
+      if (i === currentReviewIndex) {
+        dot.style.width = "2rem";
+        dot.style.backgroundColor = "#fbbf24";
+      } else {
+        dot.style.width = "0.5rem";
+        dot.style.backgroundColor = "#27272a";
+      }
+    }
+  });
+}
+
+// Navigation controls for products
+document.getElementById("prev-btn").onclick = () => {
+  currentIndex = (currentIndex - 1 + products.length) % products.length;
+  updateProduct(currentIndex);
+};
+
+document.getElementById("next-btn").onclick = () => {
+  currentIndex = (currentIndex + 1) % products.length;
+  updateProduct(currentIndex);
+};
+
+// Initialize
+window.addEventListener("load", () => {
+  updateProduct(0);
+  setupReviews();
+  setupHero();
+  lucide.createIcons();
+});
+
+
+
+

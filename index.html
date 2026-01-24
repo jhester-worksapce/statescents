@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>STATE SCENTS | Luxury Extrait de Parfum</title>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="selection:bg-amber-200 selection:text-black">
+    <!-- Header -->
+    <nav
+      class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 py-4 bg-gradient-to-b from-black/80 to-transparent backdrop-blur-sm"
+    >
+      <!-- Logo -->
+      <div class="text-2xl font-black tracking-widest text-white">
+        ŚTATE <span class="font-light text-zinc-400">SCENTS</span>
+      </div>
+
+      <!-- Desktop links -->
+      <div
+        class="hidden md:flex gap-8 text-sm font-medium tracking-widest uppercase"
+      >
+        <a href="#collection" class="hover:text-amber-400 transition-colors"
+          >Collection</a
+        >
+        <a href="#reviews" class="hover:text-amber-400 transition-colors"
+          >Reviews</a
+        >
+        <a href="#about" class="hover:text-amber-400 transition-colors"
+          >Our Story</a
+        >
+        <a href="#contact" class="hover:text-amber-400 transition-colors"
+          >Contact</a
+        >
+      </div>
+
+      <!-- Hamburger button for mobile -->
+      <button
+        id="mobile-menu-button"
+        class="md:hidden flex flex-col justify-between w-8 h-8 focus:outline-none"
+      >
+        <span
+          class="block h-1 w-full bg-white rounded transition-all duration-300"
+        ></span>
+        <span
+          class="block h-1 w-full bg-white rounded transition-all duration-300"
+        ></span>
+        <span
+          class="block h-1 w-full bg-white rounded transition-all duration-300"
+        ></span>
+      </button>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div
+      id="mobile-menu"
+      class="fixed inset-0 z-40 hidden items-center justify-center bg-black/70 backdrop-blur-lg flex-col gap-10 transition-all duration-400"
+    >
+      <a href="#collection" class="mobile-link">Collection</a>
+      <a href="#reviews" class="mobile-link">Reviews</a>
+      <a href="#about" class="mobile-link">Our Story</a>
+      <a href="#contact" class="mobile-link">Contact</a>
+    </div>
+
+    <!-- Mobile Menu Overlay -->
+    <div
+      id="mobile-menu"
+      class="fixed inset-0 z-40 hidden items-center justify-center bg-black/70 backdrop-blur-lg flex-col gap-10 transition-all duration-400"
+    >
+      <a href="#collection" class="mobile-link">Collection</a>
+      <a href="#reviews" class="mobile-link">Reviews</a>
+      <a href="#about" class="mobile-link">Our Story</a>
+      <a href="#contact" class="mobile-link">Contact</a>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div
+      id="mobile-menu"
+      class="hidden fixed top-16 left-0 right-0 bg-black/90 backdrop-blur-md z-40 flex flex-col gap-4 px-6 py-6"
+    >
+      <a
+        href="#collection"
+        class="text-white font-medium uppercase hover:text-amber-400 transition-colors"
+        >Collection</a
+      >
+      <a
+        href="#reviews"
+        class="text-white font-medium uppercase hover:text-amber-400 transition-colors"
+        >Reviews</a
+      >
+      <a
+        href="#about"
+        class="text-white font-medium uppercase hover:text-amber-400 transition-colors"
+        >Our Story</a
+      >
+      <a
+        href="#contact"
+        class="text-white font-medium uppercase hover:text-amber-400 transition-colors"
+        >Contact</a
+      >
+    </div>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+      <div class="banner-container" id="bannerSlider">
+        <!-- Banners will be injected by JS -->
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-text-box">
+          <!-- <h2 class="sub-heading">State Scents Elite</h2> -->
+          <h1 id="heroTitle" style="margin-top: 20px">
+            ELEGANCE IN EVERY DROP
+          </h1>
+          <p id="heroDesc">
+            Experience the pinnacle of luxury with our signature Extrait de
+            Parfum collection.
+          </p>
+          <button class="btn-primary" onclick="scrollToId('collection')">
+            <i data-lucide="shopping-bag"></i> Explore the Vault
+          </button>
+          <div class="hero-actions">
+            <div class="gallery-preview" style="margin-top: 50px">
+              <p class="label">Gallery Overview</p>
+              <div class="thumb-row" id="thumbRow">
+                <!-- Thumbnails injected by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="banner-dots" id="bannerDots"></div>
+    </section>
+
+    <main id="collection" class="relative pt-24 pb-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div
+          id="product-display"
+          class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-center min-h-[80vh] transition-all duration-500"
+        >
+          <!-- Product Image Section -->
+          <div class="relative group perspective-1000">
+            <div
+              class="relative aspect-square md:aspect-[4/5] overflow-hidden rounded-2xl bg-zinc-900 shadow-2xl flex items-center justify-center border border-white/5"
+            >
+              <!-- Ambient Background Glow - ENHANCED VISIBILITY -->
+              <div
+                class="absolute inset-0 z-0 opacity-70 blur-[100px] scale-125 pointer-events-none overflow-hidden"
+              >
+                <img
+                  id="bg-image"
+                  src=""
+                  alt=""
+                  class="w-full h-full object-cover"
+                />
+              </div>
+
+              <!-- Main Product Image -->
+              <div
+                class="relative z-10 w-full h-full flex items-center justify-center p-8 md:p-12"
+              >
+                <img
+                  id="main-image"
+                  src=""
+                  alt=""
+                  class="w-full h-full object-contain drop-shadow-[0_30px_60px_rgba(0,0,0,0.8)] transition-transform duration-700 group-hover:scale-105"
+                />
+              </div>
+
+              <!-- Gradient Overlays for depth -->
+              <div
+                class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60 z-20 pointer-events-none"
+              ></div>
+              <div
+                class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#0a0a0a] to-transparent z-20 pointer-events-none"
+              ></div>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div
+              class="absolute top-1/2 -translate-y-1/2 -left-4 md:-left-12 z-30"
+            >
+              <button
+                id="prev-btn"
+                class="p-4 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/10 transition-all active:scale-90 shadow-xl"
+              >
+                <i data-lucide="chevron-left" class="w-6 h-6 text-white"></i>
+              </button>
+            </div>
+            <div
+              class="absolute top-1/2 -translate-y-1/2 -right-4 md:-right-12 z-30"
+            >
+              <button
+                id="next-btn"
+                class="p-4 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/10 transition-all active:scale-90 shadow-xl"
+              >
+                <i data-lucide="chevron-right" class="w-6 h-6 text-white"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Product Info Section -->
+          <div class="flex flex-col gap-8">
+            <div>
+              <div class="flex items-center gap-2 mb-4">
+                <span class="h-px w-8 bg-amber-400"></span>
+                <span
+                  class="text-amber-400 font-bold tracking-[0.3em] text-xs uppercase"
+                  >Extrait de Parfum</span
+                >
+              </div>
+              <h1
+                id="product-name"
+                class="text-5xl md:text-7xl font-black tracking-tight text-white mb-6 leading-tight"
+              ></h1>
+              <p
+                id="product-desc"
+                class="text-lg text-zinc-400 leading-relaxed max-w-xl"
+              ></p>
+            </div>
+
+            <!-- Main Accords Bars -->
+            <div class="space-y-4">
+              <h3
+                class="text-sm font-bold tracking-widest uppercase text-zinc-500 mb-6 flex items-center gap-2"
+              >
+                <i data-lucide="sparkles" class="w-4 h-4 text-amber-400"></i>
+                Main Accords
+              </h3>
+              <div id="accords-container" class="space-y-3">
+                <!-- Accords will be injected here -->
+              </div>
+            </div>
+
+            <!-- Fragrance Notes Grid -->
+            <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div class="space-y-3">
+                <div class="flex items-center gap-2 text-zinc-500">
+                  <i data-lucide="wind" class="w-4 h-4"></i>
+                  <h4 class="text-[10px] font-bold tracking-[0.2em] uppercase">
+                    Top Notes
+                  </h4>
+                </div>
+                <div id="top-notes" class="flex flex-wrap gap-1.5"></div>
+              </div>
+              <div class="space-y-3">
+                <div class="flex items-center gap-2 text-zinc-500">
+                  <i data-lucide="droplets" class="w-4 h-4"></i>
+                  <h4 class="text-[10px] font-bold tracking-[0.2em] uppercase">
+                    Middle Notes
+                  </h4>
+                </div>
+                <div id="middle-notes" class="flex flex-wrap gap-1.5"></div>
+              </div>
+              <div class="space-y-3">
+                <div class="flex items-center gap-2 text-zinc-500">
+                  <i data-lucide="map-pin" class="w-4 h-4"></i>
+                  <h4 class="text-[10px] font-bold tracking-[0.2em] uppercase">
+                    Base Notes
+                  </h4>
+                </div>
+                <div id="base-notes" class="flex flex-wrap gap-1.5"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Background Decor Decor -->
+    <div class="fixed inset-0 -z-10 pointer-events-none">
+      <div
+        class="absolute top-1/4 -left-1/4 w-1/2 h-1/2 bg-amber-500/5 blur-[120px] rounded-full"
+      ></div>
+      <div
+        class="absolute bottom-1/4 -right-1/4 w-1/2 h-1/2 bg-blue-500/5 blur-[120px] rounded-full"
+      ></div>
+    </div>
+
+    <!-- Customer Reviews Section -->
+    <section
+      id="reviews"
+      class="py-24 px-4 overflow-hidden bg-[#0a0a0a] text-white"
+    >
+      <div class="max-w-7xl mx-auto mb-12 text-center">
+        <h2 class="text-4xl md:text-6xl font-black mb-4">Customer Feedback</h2>
+        <p class="text-zinc-400 max-w-2xl mx-auto">
+          Discover what our customers have to say.
+        </p>
+      </div>
+
+      <div class="relative max-w-[1400px] mx-auto">
+        <div id="review-carousel" class="overflow-hidden cursor-grab">
+          <div
+            id="carousel-track"
+            class="flex gap-6 md:gap-8 px-4 md:px-[10%]"
+          ></div>
+        </div>
+
+        <div id="indicator-dots" class="flex justify-center gap-2 mt-6"></div>
+      </div>
+    </section>
+
+    <!-- Purpose Section -->
+    <section
+      id="about"
+      class="py-24 px-4 sm:px-6 lg:px-8 border-t border-white/5"
+    >
+      <div class="max-w-5xl mx-auto text-center">
+        <div class="flex items-center justify-center gap-3 mb-6">
+          <span class="h-px w-12 bg-amber-400"></span>
+          <i data-lucide="heart" class="w-5 h-5 text-amber-400"></i>
+          <span class="h-px w-12 bg-amber-400"></span>
+        </div>
+        <h2
+          class="text-4xl md:text-6xl font-black text-white mb-8 tracking-tight"
+        >
+          Our Purpose
+        </h2>
+        <p
+          class="text-xl md:text-2xl text-zinc-400 leading-relaxed max-w-3xl mx-auto"
+        >
+          The goal of
+          <span class="text-white font-semibold">State Scents</span> is to bring
+          the luxury of high-end fragrance to every household. We believe that
+          smelling great and feeling a connection to your roots shouldn't be a
+          privilege of the few, but a daily joy for everyone.
+        </p>
+        <div class="relative mt-16 group">
+          <div
+            class="absolute inset-0 bg-gradient-to-r from-amber-500/20 via-transparent to-amber-500/20 blur-3xl opacity-50 group-hover:opacity-100 transition-opacity"
+          ></div>
+          <div
+            class="relative bg-zinc-900/80 border border-white/10 rounded-2xl p-8 md:p-12 text-center backdrop-blur-sm"
+          >
+            <p
+              class="text-xs font-bold tracking-[0.3em] uppercase text-amber-400 mb-4"
+            >
+              Tagline
+            </p>
+            <p class="text-3xl md:text-5xl font-black text-white italic">
+              "Smell great, spend smart."
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 px-4 sm:px-6 lg:px-8 bg-zinc-900/50">
+      <div class="max-w-4xl mx-auto text-center">
+        <h2
+          class="text-3xl md:text-5xl font-black text-white mb-12 tracking-tight"
+        >
+          Contact Us
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <a
+            href="https://tiktok.com/@yeshopstore"
+            target="_blank"
+            class="group p-8 bg-zinc-900 border border-white/5 rounded-2xl hover:border-amber-400/50 transition-all duration-300"
+          >
+            <div
+              class="w-16 h-16 rounded-full bg-gradient-to-br from-[#ff0050] to-[#00f2ea] flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform"
+            >
+              <svg
+                class="w-8 h-8 text-white"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path
+                  d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"
+                />
+              </svg>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-1">TikTok</h3>
+            <p class="text-amber-400">@yeshopstore</p>
+          </a>
+          <a
+            href="https://facebook.com/StateScent"
+            target="_blank"
+            class="group p-8 bg-zinc-900 border border-white/5 rounded-2xl hover:border-amber-400/50 transition-all duration-300"
+          >
+            <div
+              class="w-16 h-16 rounded-full bg-[#1877f2] flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform"
+            >
+              <i data-lucide="facebook" class="w-8 h-8 text-white"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-1">Facebook</h3>
+            <p class="text-amber-400">State Scent</p>
+          </a>
+          <div
+            class="group p-8 bg-zinc-900 border border-white/5 rounded-2xl hover:border-amber-400/50 transition-all duration-300"
+          >
+            <div
+              class="w-16 h-16 rounded-full bg-green-500 flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform"
+            >
+              <i data-lucide="phone" class="w-8 h-8 text-white"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-1">Phone</h3>
+            <p class="text-amber-400">(0961) 796 7195</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 py-12 px-8">
+      <div
+        class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8"
+      >
+        <div class="text-center md:text-left">
+          <div class="text-xl font-black tracking-widest text-white mb-2">
+            ŚTATE <span class="font-light text-zinc-400">SCENTS</span>
+          </div>
+          <div class="text-sm text-zinc-500">
+            © 2026 ŚTATE SCENTS. All Rights Reserved.
+          </div>
+        </div>
+        <div class="flex gap-8">
+          <a
+            href="#"
+            class="text-xs uppercase tracking-[0.2em] font-bold text-zinc-400 hover:text-white transition-colors"
+            >TikTok</a
+          >
+          <a
+            href="#"
+            class="text-xs uppercase tracking-[0.2em] font-bold text-zinc-400 hover:text-white transition-colors"
+            >Facebook</a
+          >
+          <a
+            href="#contact"
+            class="text-xs uppercase tracking-[0.2em] font-bold text-zinc-400 hover:text-white transition-colors"
+            >Contact</a
+          >
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>
