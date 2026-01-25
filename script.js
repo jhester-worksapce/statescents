@@ -1,3 +1,9 @@
+// Force scroll to top on refresh
+window.addEventListener("beforeunload", () => {
+  window.scrollTo(0, 0);
+});
+
+
 // Navigation
 const menuButton = document.getElementById("mobile-menu-button");
 const mobileMenu = document.getElementById("mobile-menu");
@@ -39,16 +45,18 @@ function updateProductImage(product) {
 
 // Utility: hex to rgba
 function hexToRgba(hex, alpha = 1) {
-  let r = 0, g = 0, b = 0;
+  let r = 0,
+    g = 0,
+    b = 0;
   if (hex.startsWith("#")) {
     if (hex.length === 4) {
       r = parseInt(hex[1] + hex[1], 16);
       g = parseInt(hex[2] + hex[2], 16);
       b = parseInt(hex[3] + hex[3], 16);
     } else if (hex.length === 7) {
-      r = parseInt(hex[1]+hex[2],16);
-      g = parseInt(hex[3]+hex[4],16);
-      b = parseInt(hex[5]+hex[6],16);
+      r = parseInt(hex[1] + hex[2], 16);
+      g = parseInt(hex[3] + hex[4], 16);
+      b = parseInt(hex[5] + hex[6], 16);
     }
   }
   return `rgba(${r},${g},${b},${alpha})`;
@@ -326,8 +334,7 @@ const products = [
   {
     id: "lebanon",
     name: "LEBANON",
-    image:
-      "./img/Lebanon.jpg",
+    image: "./img/Lebanon.jpg",
     description:
       "A timeless fragrance capturing the rich heritage and cedar-scented air of Lebanon. A harmonious blend of tradition and modernity, perfect for those who appreciate elegance and depth.",
     mainAccords: [
@@ -385,7 +392,8 @@ const products = [
     id: "usa-libre",
     name: "USA LIBRE",
     image: "./img/USA - StateScent.png",
-    description: "A free-spirited fragrance where white florals meet creamy vanilla and aromatic lavender. A complex, multi-faceted scent with a sweet and animalic edge.",
+    description:
+      "A free-spirited fragrance where white florals meet creamy vanilla and aromatic lavender. A complex, multi-faceted scent with a sweet and animalic edge.",
     mainAccords: [
       { name: "white floral", percentage: 100, color: "#f0f9ff" },
       { name: "citrus", percentage: 90, color: "#ffff00" },
@@ -408,7 +416,8 @@ const products = [
     id: "togo-valaya",
     name: "TOGO VALAYA",
     image: "./img/Togo.JPG",
-    description: "A luminous and airy fragrance that captures the essence of white flowers and fresh citrus. Musk and ambroxan provide a clean, skin-like finish with sophisticated depth.",
+    description:
+      "A luminous and airy fragrance that captures the essence of white flowers and fresh citrus. Musk and ambroxan provide a clean, skin-like finish with sophisticated depth.",
     mainAccords: [
       { name: "musky", percentage: 100, color: "#e9d5ff" },
       { name: "citrus", percentage: 95, color: "#fef08a" },
@@ -423,7 +432,14 @@ const products = [
     ],
     notes: {
       top: ["White Peach", "Bergamot", "Aldehydes", "Mandarin Orange"],
-      middle: ["Petalia", "Lily-of-the-Valley", "Vetiver", "Nympheal", "Orange Blossom", "Mahonia"],
+      middle: [
+        "Petalia",
+        "Lily-of-the-Valley",
+        "Vetiver",
+        "Nympheal",
+        "Orange Blossom",
+        "Mahonia",
+      ],
       base: ["Musk", "Ambroxan", "Akigalawood", "Vanilla"],
     },
   },
@@ -431,7 +447,8 @@ const products = [
     id: "monaco-imagination",
     name: "MONACO IMAGINATION",
     image: "./img/Monaco.png",
-    description: "An invigorating citrus-forward scent balanced by warm amber and spicy ginger. A modern interpretation of freshness with a sophisticated trail of black tea and rare woods.",
+    description:
+      "An invigorating citrus-forward scent balanced by warm amber and spicy ginger. A modern interpretation of freshness with a sophisticated trail of black tea and rare woods.",
     mainAccords: [
       { name: "citrus", percentage: 100, color: "#ffff00" },
       { name: "amber", percentage: 85, color: "#d69e2e" },
@@ -450,7 +467,8 @@ const products = [
     id: "lebanon-valaya",
     name: "LEBANON VALAYA",
     image: "./img/Lebanon.PNG",
-    description: "A delicate yet powerful blend of white florals and musky notes. Bright citrus and aldehydes create a sparkling opening that settles into a smooth, powdery wood base.",
+    description:
+      "A delicate yet powerful blend of white florals and musky notes. Bright citrus and aldehydes create a sparkling opening that settles into a smooth, powdery wood base.",
     mainAccords: [
       { name: "musky", percentage: 100, color: "#e9d5ff" },
       { name: "citrus", percentage: 95, color: "#fef08a" },
@@ -465,7 +483,14 @@ const products = [
     ],
     notes: {
       top: ["White Peach", "Bergamot", "Aldehydes", "Mandarin Orange"],
-      middle: ["Petalia", "Lily-of-the-Valley", "Vetiver", "Nympheal", "Orange Blossom", "Mahonia"],
+      middle: [
+        "Petalia",
+        "Lily-of-the-Valley",
+        "Vetiver",
+        "Nympheal",
+        "Orange Blossom",
+        "Mahonia",
+      ],
       base: ["Musk", "Ambroxan", "Akigalawood", "Vanilla"],
     },
   },
@@ -473,7 +498,8 @@ const products = [
     id: "mali-sauv",
     name: "MALI SAUV",
     image: "./img/Mali.JPG",
-    description: "A bold and rugged fragrance led by fresh spices and aromatic lavender. The dry down reveals a deep, masculine base of ambroxan, cedar, and smoky labdanum.",
+    description:
+      "A bold and rugged fragrance led by fresh spices and aromatic lavender. The dry down reveals a deep, masculine base of ambroxan, cedar, and smoky labdanum.",
     mainAccords: [
       { name: "fresh spicy", percentage: 100, color: "#84cc16" },
       { name: "amber", percentage: 85, color: "#d97706" },
@@ -487,7 +513,15 @@ const products = [
     ],
     notes: {
       top: ["Calabrian Bergamot", "Pepper"],
-      middle: ["Sichuan Pepper", "Lavender", "Pink Pepper", "Vetiver", "Patchouli", "Geranium", "Elemi"],
+      middle: [
+        "Sichuan Pepper",
+        "Lavender",
+        "Pink Pepper",
+        "Vetiver",
+        "Patchouli",
+        "Geranium",
+        "Elemi",
+      ],
       base: ["Ambroxan", "Cedar", "Labdanum"],
     },
   },
@@ -495,7 +529,8 @@ const products = [
     id: "gabon-imagination",
     name: "GABON IMAGINATION",
     image: "./img/Gabon.JPG",
-    description: "A vibrant and energetic composition dominated by sparkling citrus and green accords. Perfect for a refreshing and uplifting daily signature.",
+    description:
+      "A vibrant and energetic composition dominated by sparkling citrus and green accords. Perfect for a refreshing and uplifting daily signature.",
     mainAccords: [
       { name: "citrus", percentage: 100, color: "#ffff00" },
       { name: "amber", percentage: 85, color: "#d69e2e" },
@@ -514,7 +549,8 @@ const products = [
     id: "alaska-blue-de-c",
     name: "ALASKA BLUE DE C",
     image: "./img/Alaska.png",
-    description: "A sophisticated blend of refreshing citrus and deep woody notes. A timeless scent for the modern explorer.",
+    description:
+      "A sophisticated blend of refreshing citrus and deep woody notes. A timeless scent for the modern explorer.",
     mainAccords: [
       { name: "woody", percentage: 100, color: "#a8a29e" },
       { name: "citrus", percentage: 90, color: "#ffff00" },
@@ -523,16 +559,33 @@ const products = [
       { name: "amber", percentage: 75, color: "#d97706" },
     ],
     notes: {
-      top: ["Grapefruit", "Lemon", "Mint", "Pink Pepper", "Bergamot", "Aldehydes", "Coriander"],
+      top: [
+        "Grapefruit",
+        "Lemon",
+        "Mint",
+        "Pink Pepper",
+        "Bergamot",
+        "Aldehydes",
+        "Coriander",
+      ],
       middle: ["Ginger", "Nutmeg", "Jasmine", "Melon"],
-      base: ["Incense", "Amber", "Cedar", "Sandalwood", "Patchouli", "Amberwood", "Labdanum"],
+      base: [
+        "Incense",
+        "Amber",
+        "Cedar",
+        "Sandalwood",
+        "Patchouli",
+        "Amberwood",
+        "Labdanum",
+      ],
     },
   },
   {
     id: "israel-acqua-di-gio",
     name: "ISRAEL ACQUA DI GIO",
     image: "./img/Israel.png",
-    description: "A refreshing marine fragrance that evokes the spirit of the Mediterranean sea. Light, airy, and profoundly masculine.",
+    description:
+      "A refreshing marine fragrance that evokes the spirit of the Mediterranean sea. Light, airy, and profoundly masculine.",
     mainAccords: [
       { name: "marine", percentage: 100, color: "#bae6fd" },
       { name: "aromatic", percentage: 90, color: "#5eead4" },
@@ -550,7 +603,8 @@ const products = [
     id: "japan-white-l",
     name: "JAPAN WHITE L",
     image: "./img/Japan.png",
-    description: "A clean and minimalist composition featuring bright citrus and soft florals. A serene scent that lingers with a touch of leather and sweetness.",
+    description:
+      "A clean and minimalist composition featuring bright citrus and soft florals. A serene scent that lingers with a touch of leather and sweetness.",
     mainAccords: [
       { name: "woody", percentage: 100, color: "#78350f" },
       { name: "citrus", percentage: 95, color: "#ffff00" },
@@ -573,7 +627,8 @@ const products = [
     id: "hawaii-br-540",
     name: "HAWAII BR 540",
     image: "./img/Hawaii.png",
-    description: "A luxurious and enchanting fragrance with a unique signature of saffron and cedarwood. Warm, sweet, and incredibly sophisticated.",
+    description:
+      "A luxurious and enchanting fragrance with a unique signature of saffron and cedarwood. Warm, sweet, and incredibly sophisticated.",
     mainAccords: [
       { name: "woody", percentage: 100, color: "#a8a29e" },
       { name: "amber", percentage: 95, color: "#d97706" },
@@ -591,7 +646,8 @@ const products = [
     id: "italy-eros",
     name: "ITALY EROS",
     image: "./img/Italy.png",
-    description: "A passionate and vibrant fragrance that combines fresh mint with sweet vanilla. A bold statement of strength and desire.",
+    description:
+      "A passionate and vibrant fragrance that combines fresh mint with sweet vanilla. A bold statement of strength and desire.",
     mainAccords: [
       { name: "vanilla", percentage: 100, color: "#fefcbf" },
       { name: "aromatic", percentage: 95, color: "#a3d1c1" },
@@ -607,14 +663,21 @@ const products = [
     notes: {
       top: ["Mint", "Green Apple", "Lemon"],
       middle: ["Tonka Bean", "Ambroxan", "Geranium"],
-      base: ["Madagascar Vanilla", "Virginian Cedar", "Atlas Cedar", "Vetiver", "Oakmoss"],
+      base: [
+        "Madagascar Vanilla",
+        "Virginian Cedar",
+        "Atlas Cedar",
+        "Vetiver",
+        "Oakmoss",
+      ],
     },
   },
   {
     id: "iceland-b-aqua",
     name: "ICELAND B AQUA",
     image: "./img/Iceland.png",
-    description: "A crisp and invigorating aquatic scent inspired by northern waters. Pure freshness with a lingering woody trail.",
+    description:
+      "A crisp and invigorating aquatic scent inspired by northern waters. Pure freshness with a lingering woody trail.",
     mainAccords: [
       { name: "citrus", percentage: 100, color: "#ffff00" },
       { name: "marine", percentage: 95, color: "#bae6fd" },
@@ -632,7 +695,8 @@ const products = [
     id: "switzerland-eclat-women",
     name: "SWITZERLAND ECLAT WOMEN",
     image: "./img/Switzerland.png",
-    description: "A delicate floral bouquet that captures the essence of spring. Fresh, green, and effortlessly elegant.",
+    description:
+      "A delicate floral bouquet that captures the essence of spring. Fresh, green, and effortlessly elegant.",
     mainAccords: [
       { name: "floral", percentage: 100, color: "#f472b6" },
       { name: "fresh", percentage: 90, color: "#bae6fd" },
@@ -648,7 +712,8 @@ const products = [
     id: "norway-extreme",
     name: "NORWAY EXTREME",
     image: "./img/Norway.png",
-    description: "A bold and unconventional scent featuring unique cactus juice and sharp citrus. Intense freshness meet warm spicy depth.",
+    description:
+      "A bold and unconventional scent featuring unique cactus juice and sharp citrus. Intense freshness meet warm spicy depth.",
     mainAccords: [
       { name: "citrus", percentage: 100, color: "#ffff00" },
       { name: "fresh spicy", percentage: 95, color: "#84cc16" },
@@ -669,7 +734,8 @@ const products = [
     id: "mexico-y-edp",
     name: "MEXICO Y EDP",
     image: "./img/Mexico.jpg",
-    description: "A dynamic and refreshing blend that balances aromatic intensity with crisp spicy notes. A modern, woody fragrance with a vibrant fruity opening and a warm amber finish.",
+    description:
+      "A dynamic and refreshing blend that balances aromatic intensity with crisp spicy notes. A modern, woody fragrance with a vibrant fruity opening and a warm amber finish.",
     mainAccords: [
       { name: "aromatic", percentage: 100, color: "#10b981" },
       { name: "fresh spicy", percentage: 90, color: "#84cc16" },
@@ -687,7 +753,8 @@ const products = [
     id: "egypt-selena-g",
     name: "EGYPT SELENA G",
     image: "./img/Egypt.jpg",
-    description: "An opulent and gourmand-driven fragrance that captures the essence of tropical fruits and indulgent sweetness. A rich, chocolatey base provides a deep and alluring foundation.",
+    description:
+      "An opulent and gourmand-driven fragrance that captures the essence of tropical fruits and indulgent sweetness. A rich, chocolatey base provides a deep and alluring foundation.",
     mainAccords: [
       { name: "fruity", percentage: 100, color: "#ef4444" },
       { name: "sweet", percentage: 95, color: "#f43f5e" },
@@ -765,6 +832,30 @@ let startX = 0;
 let currentX = 0;
 let scrollLeft = 0;
 
+function animatePercentage(barEl, textEl, target, duration = 1200) {
+  let start = null;
+
+  function easeOutCubic(t) {
+    return 1 - Math.pow(1 - t, 3);
+  }
+
+  function frame(timestamp) {
+    if (!start) start = timestamp;
+    const progress = Math.min((timestamp - start) / duration, 1);
+    const eased = easeOutCubic(progress);
+    const value = Math.round(eased * target);
+
+    barEl.style.width = value + "%";
+    textEl.textContent = value + "%";
+
+    if (progress < 1) {
+      requestAnimationFrame(frame);
+    }
+  }
+
+  requestAnimationFrame(frame);
+}
+
 function updateProduct(index) {
   const product = products[index];
   const display = document.getElementById("product-display");
@@ -783,31 +874,39 @@ function updateProduct(index) {
     // Update Accords
     const accordsContainer = document.getElementById("accords-container");
     accordsContainer.innerHTML = "";
+
     product.mainAccords.forEach((accord, i) => {
       const div = document.createElement("div");
       div.className = "relative group";
+
       div.innerHTML = `
-                <div class="flex justify-between items-end mb-1 px-1">
-                    <span class="text-xs font-medium uppercase tracking-widest text-zinc-300 group-hover:text-white transition-colors">
-                        ${accord.name}
-                    </span>
-                </div>
-                <div class="h-8 w-full bg-zinc-900 rounded-lg overflow-hidden border border-white/5">
-                    <div class="accord-bar h-full rounded-r-lg relative flex items-center px-4" 
-                         style="width: 0%; background-color: ${accord.color}; box-shadow: 0 0 20px ${accord.color}20">
-                        <span class="text-[10px] font-black uppercase tracking-tighter ${accord.color === "#ffffff" ? "text-black" : "text-black/60"}">
-                            ${accord.percentage}%
-                        </span>
-                    </div>
-                </div>
-            `;
+    <div class="flex justify-between items-end mb-1 px-1">
+      <span class="text-xs font-medium uppercase tracking-widest text-zinc-300 group-hover:text-white transition-colors">
+        ${accord.name}
+      </span>
+    </div>
+
+    <div class="h-8 w-full bg-zinc-900 rounded-lg overflow-hidden border border-white/5">
+      <div class="accord-bar h-full rounded-r-lg relative flex items-center px-4"
+           style="width: 0%; background-color: ${accord.color}; box-shadow: 0 0 20px ${accord.color}20">
+        <span class="percent-text text-[10px] font-black uppercase tracking-tighter ${
+          accord.color === "#ffffff" ? "text-black" : "text-black/60"
+        }">0%</span>
+      </div>
+    </div>
+  `;
+
       accordsContainer.appendChild(div);
+
+      const bar = div.querySelector(".accord-bar");
+      const text = div.querySelector(".percent-text");
+
+      // staggered + elegant
       setTimeout(
         () => {
-          div.querySelector(".accord-bar").style.width =
-            `${accord.percentage}%`;
+          animatePercentage(bar, text, accord.percentage, 1200);
         },
-        100 + i * 50,
+        150 + i * 80,
       );
     });
 
