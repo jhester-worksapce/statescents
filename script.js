@@ -327,7 +327,7 @@ const products = [
     id: "lebanon",
     name: "LEBANON",
     image:
-      "https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/render/image/public/document-uploads/Untitled76_20260103161827-1768917777297.png",
+      "./img/Lebanon.jpg",
     description:
       "A timeless fragrance capturing the rich heritage and cedar-scented air of Lebanon. A harmonious blend of tradition and modernity, perfect for those who appreciate elegance and depth.",
     mainAccords: [
@@ -663,6 +663,42 @@ const products = [
       top: ["Cactus Juice", "Calabrian Bergamot", "Pink Grapefruit"],
       middle: ["Guatemalan Cardamom", "Freesia", "Amber"],
       base: ["Haitian Vetiver", "Woodsy Notes", "Benzoin"],
+    },
+  },
+  {
+    id: "mexico-y-edp",
+    name: "MEXICO Y EDP",
+    image: "./img/Mexico.jpg",
+    description: "A dynamic and refreshing blend that balances aromatic intensity with crisp spicy notes. A modern, woody fragrance with a vibrant fruity opening and a warm amber finish.",
+    mainAccords: [
+      { name: "aromatic", percentage: 100, color: "#10b981" },
+      { name: "fresh spicy", percentage: 90, color: "#84cc16" },
+      { name: "woody", percentage: 85, color: "#78350f" },
+      { name: "fruity", percentage: 80, color: "#f97316" },
+      { name: "amber", percentage: 75, color: "#b45309" },
+    ],
+    notes: {
+      top: ["Ginger", "Bergamot", "Aldehydes"],
+      middle: ["Sage", "Geranium", "Juniper Berries"],
+      base: ["Amberwood", "Tonka Bean", "Cedar"],
+    },
+  },
+  {
+    id: "egypt-selena-g",
+    name: "EGYPT SELENA G",
+    image: "./img/Egypt.jpg",
+    description: "An opulent and gourmand-driven fragrance that captures the essence of tropical fruits and indulgent sweetness. A rich, chocolatey base provides a deep and alluring foundation.",
+    mainAccords: [
+      { name: "fruity", percentage: 100, color: "#ef4444" },
+      { name: "sweet", percentage: 95, color: "#f43f5e" },
+      { name: "tropical", percentage: 90, color: "#eab308" },
+      { name: "vanilla", percentage: 85, color: "#fef3c7" },
+      { name: "chocolate", percentage: 80, color: "#451a03" },
+    ],
+    notes: {
+      top: ["Pineapple", "Raspberry", "Peach", "Orange"],
+      middle: ["Blackberry", "Freesia", "Musk"],
+      base: ["Dark Chocolate", "Vanilla", "Coconut", "Amber"],
     },
   },
 ];
